@@ -1,0 +1,3 @@
+crewai[litellm]>=1.15,<2
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1

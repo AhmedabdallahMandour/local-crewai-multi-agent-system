@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrewFlow — Multi-Agent Workspace</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <header>
+      <a class="brand" href="/" aria-label="CrewFlow home">
+        <span class="brand-mark">C</span>
+        <span>Crew<span>Flow</span></span>
+      </a>
+      <div class="health"><i></i><span id="healthText">Checking Ollama…</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">LOCAL MULTI-AGENT ORCHESTRATION</div>
+        <h1>Turn an idea into an<br /><em>engineering blueprint.</em></h1>
+        <p>Describe your feature. Watch five specialized AI agents analyze, design, and review it in real time.</p>
+      </section>
+
+      <section class="composer panel">
+        <div class="composer-head">
+          <label for="prompt">What do you want to build?</label>
+          <span id="charCount">0 / 10,000</span>
+        </div>
+        <textarea id="prompt" maxlength="10000" placeholder="e.g. Design a task management platform with team workspaces, priorities, deadlines, and activity history…"></textarea>
+        <div class="composer-foot">
+          <span>⌘ + Enter to run</span>
+          <button id="runButton" disabled><span>Run workflow</span><b>→</b></button>
+        </div>
+      </section>
+
+      <section class="workspace panel" id="workspace">
+        <div class="section-title">
+          <div><span>LIVE WORKFLOW</span><h2>Agent pipeline</h2></div>
+          <div class="run-state" id="runState">Ready</div>
+        </div>
+
+        <div class="pipeline" id="pipeline">
+          <article class="node" data-node="requirements">
+            <div class="node-top"><span class="node-number">01</span><span class="node-status">Waiting</span></div>
+            <div class="node-icon">R</div><h3>Requirements</h3><p>Actors, rules & scope</p>
+          </article>
+          <div class="connector"><i></i></div>
+          <article class="node" data-node="architecture">
+            <div class="node-top"><span class="node-number">02</span><span class="node-status">Waiting</span></div>
+            <div class="node-icon">A</div><h3>Architecture</h3><p>Components & data flow</p>
+          </article>
+          <div class="connector"><i></i></div>
+          <article class="node" data-node="database">
+            <div class="node-top"><span class="node-number">03</span><span class="node-status">Waiting</span></div>
+            <div class="node-icon">D</div><h3>Database</h3><p>Entities & constraints</p>
+          </article>
+          <div class="connector"><i></i></div>
+          <article class="node" data-node="review">
+            <div class="node-top"><span class="node-number">04</span><span class="node-status">Waiting</span></div>
+            <div class="node-icon">V</div><h3>Review</h3><p>Risks & corrections</p>
+          </article>
+          <div class="connector"><i></i></div>
+          <article class="node" data-node="manager">
+            <div class="node-top"><span class="node-number">05</span><span class="node-status">Waiting</span></div>
+            <div class="node-icon">M</div><h3>Manager</h3><p>Final synthesis</p>
+          </article>
+        </div>
+        <div class="activity" id="activity"><span class="activity-dot"></span><span>Enter a feature request to begin.</span></div>
+      </section>
+
+      <section class="result panel" id="resultSection" hidden>
+        <div class="section-title">
+          <div><span>FINAL OUTPUT</span><h2>Technical brief</h2></div>
+          <div class="result-actions">
+            <button class="secondary" id="copyButton">Copy</button>
+            <button class="secondary" id="downloadButton">Download .md</button>
+          </div>
+        </div>
+        <div id="result" class="markdown"></div>
+      </section>
+    </main>
+    <footer>Built with CrewAI · FastAPI · Ollama</footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
